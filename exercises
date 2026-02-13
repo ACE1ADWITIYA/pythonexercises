@@ -1,0 +1,719 @@
+#exercise1 CALCULATOR
+"""
+num1= input()
+num2=input()
+symbol=input()
+
+if symbol == "+":
+    print(int(num1) + int(num2))
+
+elif symbol == "*":
+    print(int(num1) * int(num2))
+
+elif symbol == "/":
+    print(int(num1) / int(num2))
+
+else:
+    print(int(num1) - int(num2))
+"""
+
+
+#EXERCISE2 try every operator with int and string
+"""
+x=int(input())
+y= int(input())
+print(x + y)
+print(x - y)
+print(x * y)
+print(x / y)
+print(x // y)
+print(x ** y)
+print(x % y)
+"""
+
+
+#exercise3 ODD EVEN NUMBER DETECTOR
+"""
+num = int(input("Enter your number plzz " ))
+
+if num%2==0:
+    print("YESS the number is even")
+else:
+    print("The number", num, "is odd")
+"""
+
+
+#EXERCISE4 good morning
+"""
+import time
+timestamp =time.strftime('%H:%M:%S') #WHOLE TIME
+print(timestamp)
+hour=timestamp=int(time.strftime('%H'))#hours
+
+if hour>=0 and  hour < 12:
+    print("Good morning")
+
+elif hour >= 12 and hour < 16:
+    print("Good afternoon")
+
+elif hour >= 16 and hour < 21:
+    print("Good evening")
+
+else:
+    print("Good night")
+"""
+
+
+# exercise5 SQUARES and CUBES
+"""
+for s in range(101):
+    print(s**2)
+for s in range(101):
+    print(s**3)
+
+r=0
+while(r<=100):
+    print(r**2)
+    r=r+1
+r=0
+while(r<=100):
+    print(r**3)
+    r=r+1
+"""
+
+
+#EXERCISE6 fibonacci sequence
+"""
+def fibonacci(n):
+    if n==1:
+        return 1
+    elif n==0:
+        return 0
+    else:
+        return fibonacci(n-1)+ fibonacci(n-2)
+
+print(fibonacci(int(input())))
+"""
+
+
+#exercise7 COMPOUND INTEREST
+"""
+principle_amount=int(input("What is your priciple amount "))
+rate=int(input("For what rate you agreed "))
+time_duration=int(input("For how Much timeyou are taking the loan "))
+print("The interest amount you have to pay is ", (principle_amount*rate*time_duration)/100)
+"""
+
+
+#EXERCISE8 password generator (epic fail)
+"""
+import random
+passwords_char="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+for i in passwords_char:
+    password= random.choices(passwords_char)
+    print(password, end="")
+"""
+
+
+#exercise9 CODING DECODING ( EPIC FAIL)
+
+"""
+st = input("Enter message")
+words = st.split(" ")
+coding = input("1 for Coding or 0 for Decoding")
+coding = True if (coding == "1") else False
+print(coding)
+if (coding):
+    nwords = []
+    for word in words:
+        if (len(word) >= 3):
+            r1 = "dsf"
+            r2 = "jkr"
+            stnew = r1 + word[1:] + word[0] + r2
+            nwords.append(stnew)
+        else:
+            nwords.append(word[::-1])
+    print(" ".join(nwords))
+
+else:
+    nwords = []
+    for word in words:
+        if (len(word) >= 3):
+            stnew = word[3:-3]
+            stnew = stnew[-1] + stnew[:-1]
+            nwords.append(stnew)
+        else:
+            nwords.append(word[::-1])
+    print(" ".join(nwords))
+"""""
+
+"""
+password= "Adwt_iiya_oppo_123"
+random_add1="789"
+random_add2="asdf"
+en_logic1= random_add1 + password[::-1] + random_add2
+en_logic2= en_logic1.split(("_"))
+# en_logic2=password.split("_")
+
+print(en_logic1)
+print(en_logic2)
+"""
+
+"""
+passw_input=input("enter you password: ")
+if passw_input.islower()==True:
+    if passw_input.isalpha()==True:
+        # only logic "forkjc" like passwords
+        random1="qwerty"
+        random2="zxcvbn"
+        en_logic1= random2[::1] +passw_input[::-1]+ random1[::-1]
+        print(en_logic1)
+
+    elif passw_input.isalnum()==True:
+        random3="fuck123"
+        random4="damn987"
+        enlogic2= random3[::-1] +passw_input[::-1] + random4[::-1]
+        print(enlogic2)
+
+    else:
+        random5="abc147*&^"
+        random6="mnb369#$%"
+        enlogic3= random6[::-1] +passw_input[::-1] +random5
+        print(enlogic3)
+
+elif passw_input.isupper()==True:
+    if passw_input.isalpha()==True:
+        # only logic "forkjc" like passwords
+        random7="QWERTY"
+        random8="ZXCVBN"
+        en_logic4= random8[::1] +passw_input[::-1]+ random7[::-1]
+        print(en_logic4)
+
+    elif passw_input.isalnum()==True:
+        random9="FUCK123"
+        random10="DAMN987"
+        enlogic5= random9[::-1] +passw_input[::-1] + random10[::-1]
+        print(enlogic5)
+
+    else:
+        random11="KMNOP147*&^"
+        random12="PQRST369#$%"
+        enlogic6= random12[::-1] +passw_input[::-1] +random11
+        print(enlogic6)
+
+else:
+    random13="KLOdsw654!@#"
+    random14="bhyCDR|?:486"
+    enlogic7= random13[::-1] +passw_input[::-1]+ random14[::-1]
+    print(enlogic7)
+"""
+
+
+#EXERCISE10 snake,water,gun/rock,paper,scissor
+"""
+
+import random
+
+comp_score=0
+user_score=0
+
+while user_score<5 or comp_score<5:
+    comp = random.randrange(0, 3)
+    # print(comp)
+    user = int(input("what you want to choose 0=Snake, 1=water, 2=gun:- "))
+
+    #COMP==0snake
+    if comp==0 and user==1:
+        print("OHH!!! snake drank the water! computer gets 1 point")
+        comp_score = comp_score+1
+        print("computer scored ",comp_score)
+
+    elif comp==0 and user==2:
+        print("WOW!!!  your GUN shot the snake you get 1 point ")
+        user_score =user_score+1
+        print("You scored ",user_score)
+
+    #COMP==1 water
+    elif comp==1 and user==0:
+        print("WOW! your snake drank the water NOW you get 1 point")
+        user_score=user_score+1
+        print("YOUR score is ",user_score)
+
+    elif comp==1 and user==2:
+        print("OHH!!! water fused the gun computer gets 1 point")
+        comp_score=comp_score+1
+        print("computer scored ",comp_score)
+
+    #COMP==2 GUN
+    elif comp==2 and user==0:
+        print("OHH!! the gun shot your snake computer gets 1 point")
+        comp_score=comp_score+1
+        print("Computer scored ", comp_score)
+
+    elif comp==2 and user==1:
+        print("WOW!!! your water fused the gunyou get 1 point")
+        user_score=user_score+1
+        print("You scored ",user_score)
+
+    #both are same
+    elif comp== user:
+        print("BOTH OF YOU HIT SAME SIGN")
+    
+    else:
+        continue
+
+    if comp_score==5 or user_score==5:
+        break
+
+print("Your score",user_score)
+print("computer score",comp_score)
+
+"""
+
+
+#exercise11 ARMSTRONG NUMBER
+"""
+xyz... = (x^n) +(y^n) +(z^n)+...
+~~~~~~     ^
+  n________| 
+if the above equation satisfies for a number then the number is called and armstrong number
+
+153=(1^3) + (5^3) + (3^3)
+"""
+
+"""
+STRATEGY
+suppose a number 8891
+as we have to check for every digit and raise it to number of digits
+8891 //  10 =1
+889 // 10 =9
+88 // 10=8
+8 // 10=8 
+"""
+
+"""
+n=int(input("enter your number:\n"))
+sum =0
+order=len(str(n))
+copy_n=n
+while n>0:
+    digit=n%10 # to get the last digit (remainder)
+    sum += digit**order
+    n=n//10 # to divide the number to the nearest integer value and get the quotient(the number which is iterated before is removed)
+
+if sum==copy_n: # while loop will iterate n and make it 0 so a copy of n is secured
+    print(f"{copy_n} is an ARMSTRONG NUMBER")
+
+else:
+    print(f"{copy_n} is not an ARMSTRONG NUMBER")
+"""
+
+
+#EXERCISE12 nathans maths question
+"""
+twenty random cards are placed in a row all faces down.
+A turn consists of making any one face down card to face up, 
+and then turning the immediate next card right to it, (the right one ca be face up or face down) and flipping them both
+show that this process terminates(with all cards face up)
+"""
+
+"""
+def transform(b):
+    for i in range(len(b)-1):# len(b)-1 because, last term ke liye process aply nahi ho paayega kyuki uske right me koyi hai hi nahi 
+        if b[i]=='1':
+            b[i]='0'
+            if b[i+1]=='0':
+                b[i+1]='1'
+            else:
+                b[i+1]='0'
+    return b 
+
+if __name__=="__main__":
+    a=list("1111111111111111111")
+    print(a)
+    while a!=transform(a.copy()):
+        a=transform(a.copy())
+    print(a)
+"""
+
+
+#exercise13 ADDITTION OF MATRICES
+"""
+def matrix(m,n):
+    o=[]
+    for i in range(m):# first take one row 
+        row=[]
+        for j in range(n):# and then appended values to it till the end of row 
+            inp=int(input(f"Enter o[{i}][{j}]"))# for a constant row(i), all the column(j) values are appended
+            row.append(inp)
+        o.append(row)
+    return o
+# after completing a particular row by adding all the values in it,
+#  the i changes to the next,
+#  forming a new empty matris row 
+
+def sum(A,B):
+    output=[]# an empty matrix to store all the vale after adding 
+    for i in range(len(A)):#number of rows
+        row=[]
+        for j in range(len(A[0])): #number of columns
+            row.append(A[i][j]+B[i][j])
+        output.append(row)
+    return output
+
+
+
+m= int(input("enter the value of m\n")) # rows
+n= int(input("enter the value of n\n"))#columns
+
+print("Enter the matrix A")
+A=matrix(m,n)
+print(A)
+print("Enter the matrix B")
+B=matrix(m,n)
+print(B)
+
+S=sum(A,B)
+print(S)
+"""
+
+
+#EXERCISE14 nth fibonacci
+"""
+import time 
+
+def fiboiter(n):
+    prevNum=0
+    currentNum=1
+    for i in range (1,n):
+        preprevNum=prevNum
+        prevNum=currentNum
+        currentNum= prevNum+preprevNum
+    return currentNum
+
+if __name__== "__main__":
+    num=int(input("enter a number: "))
+    init=time.time()
+    # print(f"using the recurrsion the value of fibonacci({num}) is:{fiborecur(num)} ")
+    print(f"using the recurrsion the value of fibonacci({num}) is:{fiboiter(num)} ")
+    print(f"It took {time.time()- init}")
+"""
+
+
+#exercise14 FACTORIAL AND TRAILING ZEROES
+"""
+
+def factorial(n):
+    if n==0 or n==1:
+        return 1
+
+    else:
+        return n*factorial(n-1)
+
+def factorialTrailingZeroes(n):
+    # 
+    # fac=factorial(n)
+    # count=0
+    # while fac%10==0:
+    #     count=count+1
+    #     fac=fac/10
+    # return count
+    # 
+    count=0
+    i=5
+    while n//i !=0:# floor division se computer decimals ka dvision nahi karega
+        count+= int(n/i)# floor division se kitne baar 5 divide huye sab count ho jaayenge
+        i=i*5 # extra 5 like 25 and 125 yaha se count honge
+    return count
+
+
+if __name__ == '__main__':
+    n=int(input("Enter the number: "))
+    # fac=factorial(n)
+    # print(f"the factorial of {n} is: {fac}")
+    ftz=factorialTrailingZeroes(n)
+#     print(ftz)
+"""
+
+
+#EXERCISE15 guess the number
+"""
+import random
+
+n =random.randrange(0,100)
+print(n)
+
+chances =0
+while chances<10:
+    user_input = int(input("Guess the number: "))
+    if n> user_input:
+        print("Try a greater number ")
+        chances += 1
+        print(f"chances taken: {chances}")
+
+    elif n< user_input:
+        print("Try a lesser number ")
+        chances += 1
+        print(f"chances taken: {chances}")
+
+    elif n== user_input:
+        print(f"YOU WON YOU GUESS THE NUMBER {n} in {chances+1} chances")
+        break
+
+
+    print(f"you are out of chances the number is {n}")
+"""
+
+
+# exercise16 LIST_OF_LISTS/LISTS_WITHIN_LIST
+"""
+[i for i in range]- loop iterates the iterator(i) for different values within the range and each iteration is updated in the (i) variable
+this loop in encased inside a [list] so that the values of the iterations get appended
+
+[[i for i in range] for j in range]
+this appended_loop_list(i) is is taken as another variable for the outer [list] (j) 
+so that for each iteration of (j) the value updated in the list is the appended_loop_list(i)  
+"""
+
+"""
+lol=[[i for i in range(3)] for j in range(3)]
+print(lol)
+
+list_of_lists = []
+for i in range(3):
+    list_of_lists.append([i, i + 1, i + 2])
+"""
+
+
+#EXERCISE17 dictionary
+"""make a dictionary in which new word and meanings can be added, user is assumed thar he can search the dictionary within the words available"""
+"""
+dict_main={"list":"collection of indexed,mutable items",
+           "tuple":"ordered,immutable,collection of elements",
+           "set":"unordered,collection of unique and immutable datatypes",
+           "dictionary":"collection of key and value pairs",}
+new_dict={}
+print(new_dict)
+ask=input("do you want to (add new key value pairs)= 1, or (ask a meaning)= 2: ")
+
+if int(ask)== 2:
+    ask_mean = input("what is the word: ")
+    if ask_mean in dict_main:
+        print(dict_main.get(ask_mean))
+        print(dict_main[ask_mean])
+elif int(ask)==1:
+    add_key=input("input a key: ")
+    add_value=input("input a value: ")
+    # dict_main.update({add_key: add_value})
+    # dict_main[add_key]=add_value
+    # dict_main.update(add_key,add_value)
+    new_dict={**dict_main,add_key:add_value}
+    # print(dict_main)
+else:
+    print("WRONG INPUT SAAAR")
+print(new_dict)
+"""
+
+
+#exercise18 VOWELS
+"""
+strr="qwertyuiopasdfghjklzxcvbnmmnbvcxzkjhgfdsapoiuytrewqqazxswedcvfrtgbnhyujmkiolp"
+count=0
+print(len(strr))
+for i in strr:
+    if i=="a" or i=="e" or i=="i" or i=="o" or i=="u":
+        print(i)
+        count+=1
+print(count)
+"""
+
+
+#EXERCISE19 palindrome
+"""
+sample=input("enter a word")
+if sample == sample[::-1]:
+    print("PALINDROME")
+else:
+    print("NOT PALINDROME")
+"""
+
+
+#exercise20 WORDS COUNTER
+"""The re.findall() function in Python is used to find all occurrences of a specified pattern in a string and returns them as a list.
+ It is part of the re module, which provides support for regular expressions."""
+"""
+import re
+from collections import Counter
+
+entry="death can have me when it earns me"
+
+
+word_list = entry.split()
+word_frequencies = Counter(word_list)
+
+
+check=len(entry.split())
+
+print(check)
+print(words)
+print(word_count)
+print(word_frequencies)
+
+"""
+
+
+# EXERCISE21 student marks manage ment system and calculate average
+""" eisa register banana hai jo dictionaries_within_dictionary hoga 
+first layer me bando ke naam rhenge (AS KEYS) unke value honge
+second layer jisme subjects(KEY) and marks(VALUE) rhenge
+new persons ko add karna hoga(IF ASK)
+already available ka 
+                    total average calculate karna hoga,
+                    saare subjects  marks check karna hoga, 
+                    specific check bhi hoga
+"""
+
+"""
+register={"ADWITIYA":{"MD":83,"CA":90}}
+# print(register)
+# print(register["ADWITIYA"])
+# print(register["ADWITIYA"]['CA'])
+# print(register["ADWITIYA"].keys())
+# print(register["ADWITIYA"].values())
+
+do_what=input("do you want to->\n add a person  OR(1)\n calculate the average(2)\n check marks(3)\n add a subject in a person(4)")
+whose=input("enter the person's name")
+
+if int(do_what)==3 and whose.upper() in register:
+    subjects=input("do you want to -> \n check all subjects(1)\n check a specific subject(2)")
+    if int(subjects) ==1:
+
+        print(register[whose.upper()])
+    elif int(subjects) ==2:
+        subject=input("  enter the subject")
+        print(f"{subject.upper()}= ",register[whose.upper()][subject.upper()])
+
+elif int(do_what)==2 and whose.upper() in register:
+    total=0
+    for i in register[whose.upper()].values():
+        print()
+    avg=sum(register[whose.upper()].values()) / len(register[whose.upper()])
+    print(f"{whose.upper()}= ",avg)
+
+elif int(do_what)==1 :
+    new_sub=input("enter the subject")
+    new_marks=int(input("enter the marks"))
+    register.update({whose.upper():{new_sub.upper():new_marks}})
+elif int(do_what)==4:
+    new_sub=input("enter the subject")
+    new_marks=int(input("enter the marks"))
+else:
+    print("WRONG INPUT SAAAR")
+
+print(register)
+
+"""
+
+
+#exercise22 ASTROLOGERS STARS
+"""
+inp=int(input("enter a number"))
+for i in range(1,inp+1):
+    print('*'*i)
+
+# i=input("enter the number")
+j=0
+k='*'
+while j<=inp:
+    # print(k*j)#BOTH HAVE SAME OUTPUT
+    # print(j*k)#BOTH HAVE SAME OUTPUT
+    print('*'*j)
+    j+=1
+
+while inp>0:
+    print('*'*inp)
+    inp-=1
+"""
+
+"""
+inp=int(input("enter a number"))
+boo=int(input("what to do"))
+if boo==1:
+    for i in range(1,inp+1):
+        print('*'*i)
+elif boo==0:
+    while inp>0:
+        print('*'*inp)
+        inp-=1
+"""
+
+
+#EXERCISE23 date time print
+"""
+from datetime import datetime
+from datetime import date
+now = datetime.now()
+print(now)
+today = date.today()
+print(today)
+current_time = datetime.now().time()
+print(current_time)
+print(now.strftime("%d-%m-%Y %H:%M:%S"))
+"""
+
+# exercise24 HEALTH MANAGEMENT SYSTEM
+"""
+logging ang retrieving options
+make file according to entered persons name if needed
+use time function to make the log corresponding to the time 
+"""
+"""
+import datetime
+def getdate():
+    datetime.datetime.now()
+    return datetime
+"""
+"""
+from datetime import datetime
+exact=datetime.now()
+formated_time=exact.strftime("%d-%m-%Y %H:%M:%S")
+
+def creator():
+    with open(f"{name.upper()}.txt",'x'):
+        pass
+
+def reader():
+    with open(f"{name.upper()}.txt",'r') as f:
+        print(f.read())
+
+def logger():
+    food = input("what do you eat-> ")
+    water = input("how much water you drink->")
+    with open(f"{name.upper()}.txt",'a') as f:
+        f.write(f"\n {formated_time},{food},{water}ml ")
+
+
+name=input("What is your name-> ")
+what_to=input("what do you want to do (1)=retrieve data \n (2)= make logs ->")
+if what_to=="1":
+    try:
+        creator()
+    except FileExistsError as e:
+        print(e)
+        choose=input(" do you want to open it YES/NO-> ")
+        if choose.upper()=="YES":
+            reader()
+elif what_to=="2":
+    logger()
+"""
+
+
+
+
+
+
+
+
+
+
+
