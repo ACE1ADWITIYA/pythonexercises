@@ -18,21 +18,9 @@ else:
 """
 
 
-#EXERCISE2 try every operator with int and string
-"""
-x=int(input())
-y= int(input())
-print(x + y)
-print(x - y)
-print(x * y)
-print(x / y)
-print(x // y)
-print(x ** y)
-print(x % y)
-"""
 
 
-#exercise3 ODD EVEN NUMBER DETECTOR
+#exercise2 ODD EVEN NUMBER DETECTOR
 """
 num = int(input("Enter your number plzz " ))
 
